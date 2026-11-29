@@ -40,8 +40,9 @@ def record_category(scorecard, dice, choice):
                 print("Diese Kombination ist bereits belegt.")
                 return False
             # Eine Kopie der Würfelwerte für diese Kategorie speichern.
-            scorecard[category] = list(dice)
-            print("Du hast", category, "ausgewählt.")
+            points = calculate_points(category, dice)
+            scorecard[category] = points
+            print("Du hast", category, "ausgewählt:", points, "Punkte")
             show_scorecard(scorecard)
             #game.start_game()
             return True

@@ -1,11 +1,10 @@
 def calculate_points(category, dice):
     numbers = { "Einser": 1, "Zweier": 2, "Dreier": 3, "Vierer": 4, "Fünfer": 5, "Sechser": 6 }
 
-    if category in number:
+    if category in numbers:
         number = numbers[category]
         points = dice.count(number) * number
-        print(points)
-        return 
+        return points
         #dice.count(zahl) * zahl
 
     elif category == "Ein Paar":
@@ -13,7 +12,6 @@ def calculate_points(category, dice):
         for number in range(1, 7):
             if dice.count(number) >= 2:
                 points = number * 2
-                print(points)
         return points
     
     elif category == "Zwei Paare":
