@@ -1,6 +1,15 @@
 def calculate_points(category, dice):
+    ''' Erstellt von Dilara 
+    Berechnet die Punkte für Kombinationen.
+    category: Name der Kombination (z.B. "Einser", "Zweier", "Drilling", etc.)
+    dice: Liste mit 5 Würfeln z.B. (3, 3, 3, 4, 5)
+    Gibt die Punkte als Zahl zurück. (0, wenn die Kombination nicht erfüllt ist)'''
+   
+    # Oberer Teil: Name der Kombination -> die Zahl, die gezählt werden soll (z.B. "Einser" -> 1, "Zweier" -> 2, etc.)
     numbers = { "Einser": 1, "Zweier": 2, "Dreier": 3, "Vierer": 4, "Fünfer": 5, "Sechser": 6 }
 
+    # Einser bis Sechser: Anzahl Würfel mit dieser Zahl mal die Zahl
+    # Beispiel: [3, 3, 3, 2, 5] bei Dreier = 3 x 3 = 9 Punkte
     if category in numbers:
         number = numbers[category]
         points = dice.count(number) * number
@@ -21,14 +30,12 @@ def calculate_points(category, dice):
                 pairs.append(number)
         if len(pairs) == 2:
             return sum(pairs) * 2
-        
         return 0
     
     elif category == "Drilling":
         for number in range(1, 7):
             if dice.count(number) >= 3:
                 return number * 3
-            
         return 0
 
     elif category == "Vierling":
@@ -37,39 +44,49 @@ def calculate_points(category, dice):
                 return number * 4
         return 0
 
+    # Kleine Strasse: genau 1-2-3-4-5 = immer 15 Punkte
+    # sorted() sortiert die Würfel, damit die Reihenfolge egal ist
     elif category == "Kleine Strasse":
-        if sorted(dice) == [1, 2, 3, 4] or  [2, 3, 4, 5] or [3, 4, 5, 6]:
+        if sorted(dice) == [1, 2, 3, 4, 5]:
             return 15
         return 0
 
     elif category == "Grosse Strasse":
-        if sorted(dice) == [1, 2, 3, 4, 5,] or [2, 3, 4, 5, 6]:
+        if sorted(dice) == [2, 3, 4, 5, 6]:
             return 20
         return 0
 
+    # Full House: ein Drilling und ein Paar mit verschiedenen Zahlen
+    # Punkte = Summe aller Würfel, z.B. [2, 2, 5, 5, 5] = 19 Punkte
+    # Fünf gleiche Würfel sind kein Full House (count ist dann 5, nicht 2 oder 3)
     elif category == "Full House":
         pair = False
         triple = False
-
         for number in range(1, 7):
             if dice.count(number) == 2:
                 pair = True
-
             if dice.count(number) == 3:
                 triple = True
-
         if pair and triple:
             return sum(dice)
 
         return 0
 
+    # Chance: passt immer, Punkte = Summe aller Würfel
     elif category == "Chance":
         return sum(dice)
 
+    # Yatzy: alle Würfel gleich = 50 Punkte
     elif category == "Yatzy":
         if dice.count(dice[0]) == 5:
             return 50
-
         return 0
 
+    # Unbekannte Kombination: keine Punkte
     return 0
+
+
+#-------------------------ZUM TESTEN---------------------------------#
+if __name__ == "__main__":
+    print(calculate_points("dreier", [3, 3, 3, 2, 5]))  # Erwartet: 9
+    
