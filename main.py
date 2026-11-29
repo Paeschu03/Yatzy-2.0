@@ -50,10 +50,10 @@ def check_start_menu_answer(user_answer):
 #------------------------------------------------------------------------------------#
 
 #Willkommensausgabe
-#while True:
 menus.show_program_explanation()
-user_answer = menus.show_start_menu() #gibt die Antwort der Startausgabe zurück
-check_start_menu_answer(user_answer) #Überprüft die Antwort des Benutzer und leitet entsprechend weiter
+while True:
+    user_answer = menus.show_start_menu() #gibt die Antwort der Startausgabe zurück
+    check_start_menu_answer(user_answer) #Überprüft die Antwort des Benutzer und leitet entsprechend weiter
 
 
 
