@@ -31,7 +31,7 @@ def calculate_stats(username):
             print(f"- Höchste Punktzahl: {highest_score} Punkte")
             print(f"- Niedrigste Punktzahl: {lowest_score} Punkte")
             print(f"- Durchschnitt: {average_score:.0f} Punkte")
-            input("\n[Enter drücken, wenn du parat bist um zurück zum Menu zu kommen]")
+            input("\n[Enter drücken, wenn du bereit bist um zurück zum Menu zu kommen]")
             menus.show_account_menu()
 
 

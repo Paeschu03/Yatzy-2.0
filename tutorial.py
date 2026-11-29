@@ -31,7 +31,7 @@ DICE = {1: ("┌─────────┐",
 
 
 def continue_tutorial():
-    input("\n[Enter drücken, wenn du parat bist um weiter zu machen]")
+    input("\n[Enter drücken, wenn du bereit bist um weiter zu machen]")
 
 def show_dice(wuerfe):
     for row_number in range(5):
@@ -42,10 +42,10 @@ def show_dice(wuerfe):
 
 def start_tutorial():
     
-    print("\nWillkommen bei Tutorial!")
+    print("\nWillkommen beim Tutorial!")
     
     print("\nZiel: Möglichst viele Punkte mit 5 Würfeln sammeln.")
-    print("\nDas Spiel hat 15 Runden, in jeder Runde füllst du eine Kategorie.")
+    print("\nDas Spiel hat 15 Runden, in jeder Runde füllst du eine Kombination.")
     print("\nPro Runde kannst du deine 5 Würfel maximal 3x Würfeln")
     continue_tutorial()
 

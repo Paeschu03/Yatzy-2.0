@@ -13,7 +13,7 @@ def show_program_explanation():
     print("\nEs gibt noch zwei kleine Sachen zu erklären bevor es losgehen kann.")
     print("1. Du bedienst das Spiel nur mit Buchstaben, die Zahlen gehören zum Gameplay.")
     print("2. Du kannst bei jeder Eingabe mit x und anschliessend Enter zurück zur Startausgabe, falls du's dir anders überlegst.")
-    input("\n[Enter drücken, wenn du parat bist um weiter zu machen]")
+    input("\n[Enter drücken, wenn du bereit bist um weiter zu machen]")
     return
 
 def show_start_menu():

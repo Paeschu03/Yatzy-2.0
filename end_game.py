@@ -10,7 +10,7 @@ def end_game(user, score, statistics):
     if user is None: 
         print("Als Gast wird kein Spielstand gespeichert")
     else:
-        answer = get_input("Möchtest du das Spiel speichern? ")
+        answer = get_input("Möchtest du das Spiel speichern? Ja/Nein:")
         if answer is None:
             return
         answer = answer.strip().lower()
