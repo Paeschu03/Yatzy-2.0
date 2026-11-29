@@ -14,7 +14,6 @@ def calculate_points(category, dice):
         number = numbers[category]
         points = dice.count(number) * number
         return points
-        #dice.count(zahl) * zahl
 
     elif category == "Ein Paar":
         points = 0
@@ -88,5 +87,11 @@ def calculate_points(category, dice):
 
 #-------------------------ZUM TESTEN---------------------------------#
 if __name__ == "__main__":
-    print(calculate_points("dreier", [3, 3, 3, 2, 5]))  # Erwartet: 9
-    
+    print(calculate_points("Dreier", [3, 3, 3, 2, 5]))  # Erwartet: 9
+    print(calculate_points("Zwei Paare", [2, 2, 5, 5, 3]))  # Erwartet: 14
+    print(calculate_points("Full House", [2, 2, 5, 5, 5]))  # Erwartet: 19
+    print(calculate_points("Kleine Strasse", [1, 2, 3, 4, 5]))  # Erwartet: 15
+    print(calculate_points("Kleine Strasse", [1, 1, 1, 1, 1]))  # Erwartet: 0
+    print(calculate_points("Grosse Strasse", [2, 3, 4, 5, 6]))  # Erwartet: 20
+    print(calculate_points("Chance", [1, 2, 3, 4, 5]))  # Erwartet: 15
+    print(calculate_points("Yatzy", [5, 5, 5, 5, 5]))  # Erwartet: 50
