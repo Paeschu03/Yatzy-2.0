@@ -4,11 +4,6 @@ import csv
 import os
 from input_handling import get_input
 
-
-# loaded_user_data = {"anna": "1234", "ben": "geheim"}
-# with open('userdata.pkl', 'wb') as userdata:
- #   pickle.dump(loaded_user_data, userdata)
-
 USER_FILE = "userdata.csv" # Dateiname nur an einer Stelle, falls er sich verändert, muss man nur hier anpassen
 
 def check_login(username, password):
@@ -36,7 +31,7 @@ def ask_not_empty(text):
 
 
 def login():
-    print("\n--- Einloggen --- (X + Enter = zurück zur Startausgabe)")
+    print("\n--- Einloggen ---")
     while True: #Schleife, damit man bei falschen Daten erneut eingeben kann
         username = ask_not_empty("Benutzername: ")
         password = ask_not_empty("Passwort: ")

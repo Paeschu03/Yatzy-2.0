@@ -58,5 +58,5 @@ while True:
     except BackToMenu:
         print("\nDu hast abgebrochen." \
         "")
-        input("\n[Enter drücken, um zum Startmenü zu gelangen]")
+        input("\n[Enter drücken, um zum Startausgabe zu gelangen]")
 

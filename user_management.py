@@ -91,8 +91,8 @@ def delete_user():
         print("Es gibt noch keine Benutzer.")
         return
 
-    username = input("Benutzername: ")
-    password = input("Passwort: ")
+    username = get_input("Benutzername: ")
+    password = get_input("Passwort: ")
 
     with open(datei, "r", newline="", encoding='utf-8') as loaded_data:
         reader = csv.reader(loaded_data)
@@ -109,7 +109,7 @@ def delete_user():
         print("Benutzername oder Passwort falsch!")
         return
 
-    anwser = input("Willst du deinen Account wirklich löschen? (J/N) ")
+    anwser = get_input("Willst du deinen Account wirklich löschen? (J/N) ")
     if anwser != "J" and anwser != "j":
         print("Löschen abgebrochen.")
         return
