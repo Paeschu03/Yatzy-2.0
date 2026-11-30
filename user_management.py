@@ -8,7 +8,7 @@ datei = "userdata.csv"
 
 def create_account():
     if not os.path.exists(datei):
-        with open(datei, "w", newline="") as login_data:
+        with open(datei, "w", newline="", encoding='utf-8') as login_data:
             writer = csv.writer(login_data)
             writer.writerow(["username", "password"])
 
@@ -16,14 +16,14 @@ def create_account():
     username = input("Benutzername: ")
     password = input("Passwort: ")
 
-    with open(datei, "r", newline="") as login_data:
+    with open(datei, "r", newline="", encoding='utf-8') as login_data:
         reader = csv.reader(login_data)
         for row in reader: 
             if row and row[0] == username:
                 print("Diesen Benutzernamen gibt es schon")
                 create_account()
             
-        with open(datei, "a", newline="") as login_data:
+        with open(datei, "a", newline="", encoding='utf-8') as login_data:
             writer = csv.writer(login_data)
             writer.writerow([username, password])
             print("Der Benutzer wurde erfolgreich angelegt")    
@@ -33,14 +33,14 @@ def create_account():
 
 def change_username_and_password():
     if not os.path.exists(datei):
-        with open(datei, "w", newline="") as login_data:
+        with open(datei, "w", newline="", encoding='utf-8') as login_data:
             writer = csv.writer(login_data)
             writer.writerow(["username", "password"])
 
     username = input("Benutzername: ")
     password = input("Passwort: ")
 
-    with open(datei, "r", newline="") as loaded_data:
+    with open(datei, "r", newline="", encoding='utf-8') as loaded_data:
         reader = csv.reader(loaded_data)
         all_data = list(reader)
 
@@ -67,7 +67,7 @@ def change_username_and_password():
                 
         user_row[0] = new_unsername
         print("Benutzername wurde geändert.")
-        with open(datei, "w", newline="") as login_data:
+        with open(datei, "w", newline="", encoding='utf-8') as login_data:
                 writer = csv.writer(login_data)
                 writer.writerows(all_data)
         menus.show_account_menu()
@@ -76,7 +76,7 @@ def change_username_and_password():
         new_password = input("Neues Passwort: ")
         user_row[1] = new_password
         print("Passwort wurde geändert.")
-        with open(datei, "w", newline="") as login_data:
+        with open(datei, "w", newline="", encoding='utf-8') as login_data:
                 writer = csv.writer(login_data)
                 writer.writerows(all_data)
         menus.show_account_menu()
@@ -94,7 +94,7 @@ def delete_user():
     username = input("Benutzername: ")
     password = input("Passwort: ")
 
-    with open(datei, "r", newline="") as loaded_data:
+    with open(datei, "r", newline="", encoding='utf-8') as loaded_data:
         reader = csv.reader(loaded_data)
         all_data = list(reader)
 
@@ -118,7 +118,7 @@ def delete_user():
     all_data.remove(user_row)
 
     # 4. Liste zurück in die Datei schreiben
-    with open(datei, "w", newline="") as login_data:
+    with open(datei, "w", newline="", encoding='utf-8') as login_data:
         writer = csv.writer(login_data)
         writer.writerows(all_data)
 
