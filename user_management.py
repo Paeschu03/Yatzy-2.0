@@ -4,12 +4,6 @@ import menus
 import csv
 import os
 
-#loaded_user_data = {"anna": "1234", "ben": "geheim"}
-#with open('userdata.pkl', 'wb') as userdata:
-#    pickle.dump(loaded_user_data, userdata)
-
-
-
 datei = "userdata.csv"
 
 def create_account():
@@ -32,7 +26,9 @@ def create_account():
         with open(datei, "a", newline="") as login_data:
             writer = csv.writer(login_data)
             writer.writerow([username, password])
-            print("Der Benutzer wurde erfolgreich angelegt")     
+            print("Der Benutzer wurde erfolgreich angelegt")    
+        
+    menus.show_account_menu() 
 
 
 def change_username_and_password():
