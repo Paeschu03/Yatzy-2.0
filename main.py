@@ -6,7 +6,7 @@ import menus
 import tutorial
 import game
 import pickle
-from input_handling import get_input
+from input_handling import get_input, BackToMenu
 import game_stats
 
 
@@ -52,9 +52,10 @@ def check_start_menu_answer(user_answer):
 #Willkommensausgabe
 menus.show_program_explanation()
 while True:
-    user_answer = menus.show_start_menu() #gibt die Antwort der Startausgabe zurück
-    check_start_menu_answer(user_answer) #Überprüft die Antwort des Benutzer und leitet entsprechend weiter
-
-
-
-
+    try:
+        user_answer = menus.show_start_menu() #gibt die Antwort der Startausgabe zurück
+        check_start_menu_answer(user_answer) #Überprüft die Antwort des Benutzer und leitet entsprechend weiter
+    except BackToMenu:
+        print("\nDu hast das Spiel abgebrochen." \
+        "")
+        input("\n[Enter drücken, um zum Startmenü zu gelangen]")
