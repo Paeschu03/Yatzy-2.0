@@ -74,7 +74,6 @@ def record_category(scorecard, dice, choice):
             points = calculate_points(category, dice)
             scorecard[category] = points
             print("Du hast", category, "ausgewählt:", points, "Punkte")
-            show_scorecard(scorecard)
             return True
 
     # Kein passender Buchstabe gefunden
@@ -83,7 +82,6 @@ def record_category(scorecard, dice, choice):
 
 def select_category_after_roll(scorecard, dice, throw_number):
     print("Wurf", throw_number, "von 3")
-    print("Deine Würfel:", dice)
     show_scorecard(scorecard)
     while True:
         if throw_number < 3:

@@ -59,3 +59,4 @@ while True:
         print("\nDu hast abgebrochen." \
         "")
         input("\n[Enter drücken, um zum Startmenü zu gelangen]")
+
