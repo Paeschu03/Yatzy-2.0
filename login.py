@@ -5,7 +5,6 @@ import os
 from input_handling import get_input
 
 
-<<<<<<< HEAD
 # loaded_user_data = {"anna": "1234", "ben": "geheim"}
 # with open('userdata.pkl', 'wb') as userdata:
  #   pickle.dump(loaded_user_data, userdata)
@@ -53,16 +52,6 @@ def login():
         else:
             print("Benutzername oder Passwort ist falsch. Bitte erneut versuchen.")
     if not os.path.exists(USER_FILE):
-=======
-datei = "userdata.csv"
-
-
-#Spieler können sich in dieser Funktion einloggen. Es wird bewusst nicht angegeben
-#ob das Passwort oder der Benutzernamen falsch ist. Sonst kann man einfach durchprobierne
-def login():
-    data_is_magin = False
-    if not os.path.exists(datei):
->>>>>>> 725e1bf9ea30c21da380f4d47fabac744eec7406
         print("Sie können nicht eingeloggt werden, da noch keine Daten vorhanden sind")
         menus.show_start_menu()
 
