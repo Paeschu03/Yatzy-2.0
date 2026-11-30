@@ -3,9 +3,8 @@ import game_stats
 
 def end_game(user, score):
     ''' Erstellt von Pia '''
-    print(f"Du hast {score} Punkte erreicht.")
     if user is None: 
-        print("Als Gast wird kein Spielstand gespeichert.")
+        print("Als Gast wird deine Gesamtpunktzahl nicht gespeichert")
     else:
         answer = get_input("Möchtest du das Spiel speichern? Ja/Nein:")
         answer = answer.strip().lower()
@@ -14,4 +13,4 @@ def end_game(user, score):
             print("Dein Spielstand wurde erfolgreich gespeichert.")
         else:
             print("Dein Spielstand wurde nicht gespeichert.")
-    input("\n[Enter drücken, um zum Startmenü zu gelangen]")
+    input("\n[Enter drücken, um zur Startausgabe zu gelangen]")

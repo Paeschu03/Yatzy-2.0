@@ -81,14 +81,13 @@ def record_category(scorecard, dice, choice):
     return False
 
 def select_category_after_roll(scorecard, dice, throw_number):
-    print("Wurf", throw_number, "von 3")
     show_scorecard(scorecard)
     while True:
         if throw_number < 3:
             print("W = weiterwürfeln")
         else:
             print("Dritter Wurf: Wähle eine offene Kombination.")
-        choice = get_input( "Kombination a bis o wählen (X = Startausgabe): "  )
+        choice = get_input( "Kombination a bis o wählen: "  )
         if choice is None:
             return None
         choice = choice.strip().lower()
