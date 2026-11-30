@@ -39,36 +39,13 @@ def login():
     print("\n--- Einloggen --- (X + Enter = zurück zur Startausgabe)")
     while True: #Schleife, damit man bei falschen Daten erneut eingeben kann
         username = ask_not_empty("Benutzername: ")
-        if username is None:
-            return None
         password = ask_not_empty("Passwort: ")
-        if password is None:
-            return None
 
         if check_login(username, password):
             print("Willkommen:", username)
             menus.show_account_menu()
-            return
+            return #Damit die Funktion beendet wird, sonst würde sie erneut nach Benutzername und Passwort fragen
         else:
             print("Benutzername oder Passwort ist falsch. Bitte erneut versuchen.")
-    if not os.path.exists(USER_FILE):
-        print("Sie können nicht eingeloggt werden, da noch keine Daten vorhanden sind")
-        menus.show_start_menu()
-
-    username = get_input("Bitte gebe ein Benutzername ein: ")
-    password = get_input("Bitte gebe ein Passwort ein: ")
-
-    with open(USER_FILE, "r", newline="", encoding="utf-8") as loaded_login_data:
-        reader = csv.reader(loaded_login_data)
-        for row in reader:
-            if row and row[0] == username and row[1] == password: 
-                data_is_magin = True
-                print("Willkommen: ", username)
-                menus.show_account_menu()
-        if data_is_magin == False: 
-            print("Benutzername oder Passwort ist falsch!")
-            login()
-        else:
-            return
  
 
