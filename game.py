@@ -21,7 +21,8 @@ def start_game():
         result = scorecard.select_category_after_roll(new_scorecard, throw, 3)
         if result is None: 
             return new_scorecard
-        input("\n[Enter drücken für die nächste Runde]")
+        if None in new_scorecard.values():
+            input("\n[Enter drücken für die nächste Runde]")
 
     print("Alle Kombinationen sind belegt")
     total_points = scorecard.calculate_total(new_scorecard)
