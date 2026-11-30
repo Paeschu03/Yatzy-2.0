@@ -1,6 +1,7 @@
 import dice
 import random
 import scorecard
+from input_handling import get_input
 
 round_number = 0
 
@@ -95,7 +96,7 @@ def show_dice(dice_list, marked):
 def keep_dice(dice_list): 
     ''' Erstellt von Pia '''
     for attempt in range(2):
-        dice_to_keep = input("Welche Würfel möchtest du behalten? (Eingabe mit Buchstaben oder Enter für keinen): ")
+        dice_to_keep = get_input("Welche Würfel möchtest du behalten? (Eingabe mit Buchstaben oder Enter für keinen): ")
         dice_to_keep = dice_to_keep.upper()
         print(dice_to_keep)
         for index in range(5):

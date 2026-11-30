@@ -1,8 +1,10 @@
+class BackToMenu(Exception):
+    pass
 def get_input(text):
     ''' Erstellt von Pia '''
     cancel = input(text)
     if cancel.strip().lower() == "x":
-        return None
+        raise BackToMenu
     return cancel
 
 if __name__ == "__main__":
