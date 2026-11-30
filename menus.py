@@ -8,6 +8,7 @@ import game
 from input_handling import get_input
 #-------------------------DIE STARTAUSGABE WIRD AUSGEFÜHRT-------------------------#
 def show_program_explanation():
+    '''Erstellt von Anna'''
     print("🎲 🎲 🎲 🎲 🎲 Y-A-T-Z-Y 🎲 🎲 🎲 🎲 🎲")
     print("\nWillkommen bei unserem Yatzy Würfelspiel!")
     print("\nEs gibt noch zwei kleine Sachen zu erklären bevor es losgehen kann.")
@@ -17,6 +18,7 @@ def show_program_explanation():
     return
 
 def show_start_menu():
+    '''Erstellt von Anna'''
     print("\033[H\033[2J\033[3J", end="")
     print("\nDu kannst zwischen den folgenden Optionen auswählen:")
     print("(A) als Gast spielen")
