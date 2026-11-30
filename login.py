@@ -55,8 +55,8 @@ def login():
         print("Sie können nicht eingeloggt werden, da noch keine Daten vorhanden sind")
         menus.show_start_menu()
 
-    username = input("Benutzername: ")
-    password = input("Passwort: ")
+    username = get_input("Bitte gebe ein Benutzername ein: ")
+    password = get_input("Bitte gebe ein Passwort ein: ")
 
     with open(USER_FILE, "r", newline="", encoding="utf-8") as loaded_login_data:
         reader = csv.reader(loaded_login_data)
