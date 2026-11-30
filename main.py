@@ -56,9 +56,6 @@ while True:
         user_answer = menus.show_start_menu() #gibt die Antwort der Startausgabe zurück
         check_start_menu_answer(user_answer) #Überprüft die Antwort des Benutzer und leitet entsprechend weiter
     except BackToMenu:
-        
-    
-
-
-
-
+        print("\nDu hast das Spiel abgebrochen." \
+        "")
+        input("\n[Enter drücken, um zum Startmenü zu gelangen]")

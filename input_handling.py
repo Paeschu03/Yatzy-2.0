@@ -1,5 +1,4 @@
 class BackToMenu(Exception):
-    print("Du hast das Spiel abgebrochen. Zurück zum Startmenü")
     pass
 def get_input(text):
     ''' Erstellt von Pia '''
