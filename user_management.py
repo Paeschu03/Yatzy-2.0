@@ -13,8 +13,8 @@ def create_account():
             writer.writerow(["username", "password"])
 
 
-    username = input("Benutzername: ")
-    password = input("Passwort: ")
+    username = get_input("Bitte gebe einen Benutzernamen ein: ")
+    password = get_input("Bitte gebe ein Passwort ein: ")
 
     with open(datei, "r", newline="") as login_data:
         reader = csv.reader(login_data)
