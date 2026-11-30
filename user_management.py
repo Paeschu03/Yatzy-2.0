@@ -123,4 +123,5 @@ def delete_user():
         writer.writerows(all_data)
 
     print("Der Account " + username + " wurde gelöscht.")
+    input("\n[Enter drücken, um zur Startausgabe zu gelangen]")
         
