@@ -28,7 +28,7 @@ def create_account():
             writer.writerow([username, password])
             print("Der Benutzer wurde erfolgreich angelegt")    
         
-    menus.show_account_menu() 
+    menus.show_account_menu(username) 
 
 
 def change_username_and_password():
