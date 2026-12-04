@@ -1,11 +1,11 @@
-import dice 
+import data_model.dice as dice 
 import login
-import tutorial
+import user_interface.tutorial as tutorial
 import user_management
-import game_stats
-import game
+import game_logics.game_stats as game_stats
+import game_logics.game as game
 
-from input_handling import get_input
+from user_interface.input_handling import get_input
 #-------------------------DIE STARTAUSGABE WIRD AUSGEFÜHRT-------------------------#
 def show_program_explanation():
     '''Erstellt von Anna'''

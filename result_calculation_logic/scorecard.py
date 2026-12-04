@@ -1,5 +1,5 @@
-from input_handling import get_input
-from scoring import calculate_points
+from user_interface.input_handling import get_input
+from result_calculation_logic.scoring import calculate_points
 #import game
 
 #-------------------------KOMBINATIONEN UND BUCHSTABEN---------------------------------#

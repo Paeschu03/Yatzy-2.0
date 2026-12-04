@@ -1,8 +1,8 @@
-import dice
+import data_model.dice as dice
 import random
-import scorecard
-import end_game
-from input_handling import get_input
+import result_calculation_logic.scorecard as scorecard
+import game_logics.end_game as end_game
+from user_interface.input_handling import get_input
 
 round_number = 0
 

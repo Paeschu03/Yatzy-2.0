@@ -1,5 +1,5 @@
-from input_handling import get_input 
-import game_stats
+from user_interface.input_handling import get_input 
+import game_logics.game_stats as game_stats
 
 def end_game(user, score):
     ''' Erstellt von Pia '''

@@ -1,13 +1,13 @@
 import user_management
-import dice
-import end_game
+import data_model.dice as dice
+import game_logics.end_game as end_game
 import login
-import menus
-import tutorial
-import game
+import user_interface.menus as menus
+import user_interface.tutorial as tutorial
+import game_logics.game as game
 import pickle
-from input_handling import get_input, BackToMenu
-import game_stats
+from user_interface.input_handling import get_input, BackToMenu
+import game_logics.game_stats as game_stats
 
 
 #------------------------------------------------------------------------------------#

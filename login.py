@@ -1,8 +1,8 @@
 import pickle 
-import menus
+import user_interface.menus as menus
 import csv
 import os
-from input_handling import get_input
+from user_interface.input_handling import get_input
 
 USER_FILE = "userdata.csv" # Dateiname nur an einer Stelle, falls er sich verändert, muss man nur hier anpassen
 

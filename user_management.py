@@ -1,6 +1,6 @@
-from input_handling import get_input
+from user_interface.input_handling import get_input
 import pickle 
-import menus
+import user_interface.menus as menus
 import csv
 import os
 
