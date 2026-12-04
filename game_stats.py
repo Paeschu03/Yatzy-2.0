@@ -1,54 +1,70 @@
-from statistics import mean
-import menus
 import csv
 import os
+from statistics import mean
 
-#-------------------------DIE GAMESTATISTIK BEI EINGELOGGTEN SPIELERN WIRD ANGEZEIGT-------------------------#
+STATS_FILE = "player_stats.csv"
 
-stats_file = 'stats.csv'
-def check_if_stats_exists(username, total_points):
+def check_if_statsfile_exists():
     '''Erstellt von Anna'''
-    if not os.path.exists(stats_file):
-        with open('stats.csv', 'w', newline='', encoding='utf-8') as file:
-            writer = csv.DictWriter(file, fieldnames=['username', 'total_points'])
-            writer.writeheader()
-            return
-   
+    if not os.path.exists(STATS_FILE):
+        with open(STATS_FILE, "w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            writer.writerow(["username", "total_points"])
+
+
 def save_scores_for_stats(username, total_points):
     '''Erstellt von Anna'''
-    check_if_stats_exists()
-    with open('stats.csv', 'a', newline='', encoding='utf-8') as file: # Um die erzielten Punkte in eine csv Datei zu laden
-        writer = csv.DictWriter(file, fieldnames=['username', 'total_points'])
-        writer.writerow({'username' : username, 'total_points' : total_points})
+    check_if_statsfile_exists()
 
-def calculate_stats(username):
+    with open(STATS_FILE, "a", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        writer.writerow([username, total_points])
+
+
+def calculate_player_stats(username):
     '''Erstellt von Anna'''
-    check_if_stats_exists()
-    scores_for_stats = []
-    played_rounds = 0  
-    with open('stats.csv', 'r', newline='', encoding='utf-8') as file: # Um die Punkte aus der csv Datei zu lesen
-        reader = csv.DictReader(file)
+    check_if_statsfile_exists()
+    stats = {                   # Hier brauche ich einen dict, damit ich die Werte nicht einzeln auswerten muss
+        "username": username,
+        "total_points": 0,
+        "games_played": 0,
+        "highest_score": 0,
+        "lowest_score": 0,
+        "average_score": 0
+    }
+
+
+    with open(STATS_FILE, "r", newline="", encoding="utf-8") as file:
+        reader = csv.reader(file)
+        user_scores = []
         for row in reader:
-            if row['username'] == username:
-                scores_for_stats.append(int(row['total_points']))
-                played_rounds += 1
+            if row[0] == username:
+                user_scores.append(int(row[1]))
 
-    if played_rounds == 0:
+        if user_scores:
+            stats["total_points"] = sum(user_scores)
+            stats["games_played"] = len(user_scores)
+            stats["highest_score"] = max(user_scores)
+            stats["lowest_score"] = min(user_scores)
+            stats["average_score"] = mean(user_scores)
+
+    return stats
+
+
+def show_stats(username):
+    '''Erstellt von Anna'''
+    stats = calculate_player_stats(username)
+
+    if stats["games_played"] == 0:
+        print("\033[H\033[2J\033[3J", end="")
         print("Du hast noch kein Spiel gespielt.")
-        input("\n[Enter drücken, wenn du parat bist um zurück zum Menu zu kommen]")
-        menus.show_account_menu()
-        return
-              
-    highest_score = max(scores_for_stats)
-    lowest_score = min(scores_for_stats)
-    average_score = mean(scores_for_stats)
-    overall_score = sum(scores_for_stats)
+    else:
+        print("\033[H\033[2J\033[3J", end="")
+        print(f"\nStatistik für {username}:")
+        print(f"- Anzahl der Spiele: {stats['games_played']}")
+        print(f"- Gesamtpunktzahl: {stats['total_points']}")
+        print(f"- Höchste Punktzahl: {stats['highest_score']}")
+        print(f"- Niedrigste Punktzahl: {stats['lowest_score']}")
+        print(f"- Durchschnitt: {(stats['average_score']):.0f}")
 
-    print(f"\nDeine Statistik sieht so aus:")
-    print(f"- Anzahl der abgeschlossenen Spiele: {played_rounds}")
-    print(f"- Höchste Punktzahl: {highest_score} Punkte")
-    print(f"- Niedrigste Punktzahl: {lowest_score} Punkte")
-    print(f"- Durchschnitt: {average_score:.0f} Punkte")
-    print(f"- Gesamtpunktzahl aller Spiele: {overall_score} Punkte")
-    input("\n[Enter drücken, wenn du parat bist um zurück zum Menu zu kommen]")
-    menus.show_account_menu()
+    input("\n[Enter drücken, um zurück zur Startausgabe zu kommen]")

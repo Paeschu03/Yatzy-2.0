@@ -38,7 +38,7 @@ def login():
 
         if check_login(username, password):
             print("Willkommen:", username)
-            menus.show_account_menu()
+            menus.show_account_menu(username)
             return #Damit die Funktion beendet wird, sonst würde sie erneut nach Benutzername und Passwort fragen
         else:
             print("Benutzername oder Passwort ist falsch. Bitte erneut versuchen.")

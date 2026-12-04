@@ -32,8 +32,9 @@ def show_start_menu():
 
 
 #-------------------------DAS ACCOUNTMENUE WIRD ANGEZEIGT UND AUSGEFÜHRT-------------------------#
-def show_account_menu():
+def show_account_menu(username):
     '''Erstellt von Anna'''
+    print("\033[H\033[2J\033[3J", end="")
     print("\nDir stehen die folgenden Möglichkeiten offen:")
     print("(A) Spiel starten")
     print("(B) Benutzername und Passwort ändern")
@@ -46,11 +47,11 @@ def show_account_menu():
         return
     account_menu_answer = account_menu_answer.strip().lower()
     if account_menu_answer == "c":
-        game_stats.calculate_stats('pia')
+        game_stats.show_stats(username)
     elif account_menu_answer == "b":
         user_management.change_username_and_password()
     elif account_menu_answer == "a":
-        game.start_game()
+        game.start_game(username)
     elif account_menu_answer == "d":
         tutorial.start_tutorial()
     elif account_menu_answer == "e":
@@ -59,7 +60,7 @@ def show_account_menu():
             exit()
     else:
         print("Diese Auswahl ist ungültig!")
-        show_account_menu()
+        show_account_menu(username)
 
         
 
