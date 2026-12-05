@@ -14,7 +14,7 @@ def create_account():
             writer = csv.writer(login_data)
             writer.writerow(["username", "password"])
 
-
+    print("\nHinweis: 'Anna' und 'anna' sind zwei verschiedene Benutzernamen. Die Grosskleinschreibung zählt.")
     username = get_input("Bitte gebe einen Benutzernamen ein: ")
     password = get_input("Bitte gebe ein Passwort ein: ")
 
