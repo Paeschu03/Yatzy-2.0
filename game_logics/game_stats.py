@@ -2,7 +2,7 @@ import csv
 import os
 from statistics import mean
 
-STATS_FILE = "player_stats.csv"
+STATS_FILE = "data/player_stats.csv"
 
 def check_if_statsfile_exists():
     '''Erstellt von Anna'''
