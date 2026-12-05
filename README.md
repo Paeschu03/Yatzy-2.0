@@ -161,9 +161,6 @@ These checks prevent crashes and guide the user to provide correct input, matchi
 
 ---
 
----
-
-
 ### 3. File Processing
 
 The application reads and writes data using files:
