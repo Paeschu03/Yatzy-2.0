@@ -4,7 +4,7 @@ import csv
 import os
 from user_interface.input_handling import get_input
 
-USER_FILE = "userdata.csv" # Dateiname nur an einer Stelle, falls er sich verändert, muss man nur hier anpassen
+USER_FILE = "data/userdata.csv" # Dateiname nur an einer Stelle, falls er sich verändert, muss man nur hier anpassen
 
 def check_login(username, password):
     try:
@@ -41,6 +41,6 @@ def login():
             menus.show_account_menu(username)
             return #Damit die Funktion beendet wird, sonst würde sie erneut nach Benutzername und Passwort fragen
         else:
-            print("Benutzername oder Passwort ist falsch. Bitte erneut versuchen.")
+            print("⚠️ Benutzername oder Passwort ist falsch. Bitte erneut versuchen.")
  
 
