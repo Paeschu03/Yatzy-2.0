@@ -4,7 +4,7 @@ import user_interface.menus as menus
 import csv
 import os
 
-datei = "userdata.csv"
+datei = "data/userdata.csv"
 
 def create_account():
     if not os.path.exists(datei):
