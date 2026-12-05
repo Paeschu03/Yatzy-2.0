@@ -14,6 +14,7 @@ import game_logics.game_stats as game_stats
 #-------------------------DEKLARATION METHONEN UND VARIABELN-------------------------#
 #------------------------------------------------------------------------------------#
 def check_start_menu_answer(user_answer):
+    ''' Erstellt von Pascal '''
     if user_answer == "a":
         tutorial_choice = get_input("Möchtest du noch ein kurzes Tutorial durchführen? Ja/Nein: ")
         if tutorial_choice is None:
@@ -40,14 +41,13 @@ def check_start_menu_answer(user_answer):
         print("Eingabe trifft auch keine Menüoption")
         user_answer = menus.show_start_menu()
         check_start_menu_answer(user_answer)
-    
-
-        #menues.eingeloggte_ausgabe(name)
 
 
 #------------------------------------------------------------------------------------#
 #--------------------------------START DES PROGRAMMS---------------------------------#
 #------------------------------------------------------------------------------------#
+
+''' Erstellt von Pascal '''
 
 #Willkommensausgabe
 menus.show_program_explanation()

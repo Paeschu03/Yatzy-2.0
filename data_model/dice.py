@@ -1,4 +1,5 @@
-import random
+
+''' Erstellt von Anna '''
 
 #Das Design der Würfel wird in einem Dictionary gespeichert, wobei die Schlüssel die Namen der Würfel sind.
 dice_design = {

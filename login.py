@@ -4,6 +4,8 @@ import csv
 import os
 from user_interface.input_handling import get_input
 
+''' Erste Version Pascal - gelöscht und neu eingefügt Dilara '''
+
 USER_FILE = "data/userdata.csv" # Dateiname nur an einer Stelle, falls er sich verändert, muss man nur hier anpassen
 
 def check_login(username, password):
@@ -31,10 +33,10 @@ def ask_not_empty(text):
 
 
 def login():
-    print("\n--- Einloggen ---")
+    
     while True: #Schleife, damit man bei falschen Daten erneut eingeben kann
-        username = ask_not_empty("Benutzername: ")
-        password = ask_not_empty("Passwort: ")
+        username = ask_not_empty("Dein Benutzername: ")
+        password = ask_not_empty("Dein Passwort: ")
 
         if check_login(username, password):
             print("Willkommen:", username)

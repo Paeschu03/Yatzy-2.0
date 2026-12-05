@@ -2,6 +2,9 @@ from user_interface.input_handling import get_input
 from result_calculation_logic.scoring import calculate_points
 #import game
 
+''' Erstellt von Pia & Dilara '''
+''' Überprüft / Überarbeitet Pascal '''
+
 #-------------------------KOMBINATIONEN UND BUCHSTABEN---------------------------------#
 CATEGORIES = ["Einser", "Zweier", "Dreier", "Vierer", "Fünfer","Sechser", "Ein Paar", "Zwei Paare","Drilling","Vierling","Kleine Strasse", "Grosse Strasse", "Full House","Chance", "Yatzy"]
 

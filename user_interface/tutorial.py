@@ -1,5 +1,6 @@
 from data_model.dice import dice_design
 
+''' Erstellt von Pascal '''
 
 
 def continue_tutorial():
