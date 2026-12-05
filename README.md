@@ -186,17 +186,15 @@ The application reads and writes data using files:
 		```
 		- The output file serves as a record for both the user and the pizzeria, ensuring accuracy and transparency.
 
-## ⚙️ Implementation
+---
 
-### Technology ???
-- Python 3.x
+# Technologie
+- Python 3.14
 - Environment: GitHub Codespaces
-- No external libraries
 
 ---
 
 # Repository Struktur
-
 Yatzy-2.0
 ├── main.py                  # Hauptprogramm und Startpunkt
 ├── data                     # Ordner mit den csv Dateien
