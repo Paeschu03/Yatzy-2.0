@@ -13,72 +13,72 @@ nur Spass macht, sondern auch das strategische Denken fördert. Spieler können 
 # Userstories
 Kurze Bemerkung zu unseren Userstories, im Laufe des Programmierprojekts hat sich herausgestellt, dass unsere Aufteilung der Verantwortungen nicht ideal war. Gewisse Schritte im Projekt waren abhängig von anderen, was die Ausführung der Userstories, wie wir sie vereinbart haben, beinahe unmöglich machte. Deswegen haben wir die Funktionen mit den jeweiligen Namen versehen, damit nachvollziehbar ist, wer was gemacht hat. 
 
-# Anna 	Ich als neuer Spieler möchte beim Start des Programmes das Spiel ohne Login spielen können, so dass ich direkt losspielen kann.  
+## Anna 	Ich als neuer Spieler möchte beim Start des Programmes das Spiel ohne Login spielen können, so dass ich direkt losspielen kann.  
 I.	Auf der Startausgabe gibt es die Möglichkeit «Als Gast spielen».  
 II.	Nach der Auswahl «Als Gast spielen» startet direkt das Spiel.  
 III.	Spiele als Gast werden in keiner Statistik gespeichert.
 
-# Pascal 	Ich als neuer Spieler möchte beim Start des Programmes ein Login erstellen können, so dass meine Daten in meine Statistik einfliessen.  
+## Pascal 	Ich als neuer Spieler möchte beim Start des Programmes ein Login erstellen können, so dass meine Daten in meine Statistik einfliessen.  
 I.	Auf der Startausgabe gibt es die Möglichkeit «Account erstellen».  
 II.	Nach der Auswahl «Account erstellen» kann der Benutzer seinen gewünschten Benutzernamen und sein Passwort eingeben.  
 III.	Bei schon vorhandenen Benutzernamen kommt die Meldung «Benutzernamen schon vergeben».  
 IV.	Bei der Meldung «Benutzernamen schon vergeben» wird der Spieler aufgefordert einen neuen Benutzernamen anzugeben.  
 V.	Nach einem erfolgreichen Erstellen wird der Benutzer direkt zur Ausgabe eines eingeloggten Spielers geleitet. 
 
-# Dilara 	Ich als Spieler möchte mich beim Start des Programmes einloggen können, so dass ich meine Statistik anzeigen lassen kann.  
+## Dilara 	Ich als Spieler möchte mich beim Start des Programmes einloggen können, so dass ich meine Statistik anzeigen lassen kann.  
 I.	Auf der Startausgabe gibt es die Möglichkeit «Einloggen».  
 II.	Sobald ich mich für das Login entscheide, kann ich meinen Benutzernamen und mein Passwort eingeben. 
 III.	Stimmen der Benutzernamen und das Passwort überein, so wird der Benutzer direkt zur Ausgabe eines eingeloggten Benutzers geleitet.  
 IV.	Stimmen der Benutzernamen und das Passwort nicht überein, kommt eine Fehlermeldung und der Benutzer kann erneut probieren.  
 V.	Der Benutzer kann das Login jederzeit abbrechen und wird auf die Startausgabe geleitet.  
 
-# Anna 	Ich als eingeloggter Spieler möchte meine Benutzerdaten anpassen können, so dass meine Daten immer aktuell sind.  
+## Anna 	Ich als eingeloggter Spieler möchte meine Benutzerdaten anpassen können, so dass meine Daten immer aktuell sind.  
 I.	Auf der Ausgabe eines eingeloggten Benutzers gibt es die Möglichkeit «Daten anpassen».  
 II.	Nach der Auswahl «Daten anpassen» kann man das Passwort oder den Benutzernamen ändern.  
 III.	Gibt es den neu gewünschten Benutzernamen schon, wird eine Fehlermeldung ausgegeben und der Spieler wird aufgefordert einen neuen Benutzernamen zu versuchen.  
 IV.	Der Benutzer kann diese Änderung jederzeit verwerfen und wird zur Ausgabe eines eingeloggten Spielers weitergeleitet.  
 V.	Gibt es den neu gewünschten Benutzernamen noch nicht, so wird dieser abgespeichert und eine Erfolgsmeldung wird angezeigt. 
 
-# Pia 	Ich als eingeloggter Spieler möchte mein Konto löschen können, so dass alle Spieldaten und Ergebnisse gelöscht werden.   
+## Pia 	Ich als eingeloggter Spieler möchte mein Konto löschen können, so dass alle Spieldaten und Ergebnisse gelöscht werden.   
 I.	Auf der Ausgabe eines eingeloggten Benutzers gibt es die Möglichkeit «Account löschen».  
 II.	Nach der Auswahl «Account löschen» wird der Benutzer gefragt, ob er sich sicher ist.  
 III.	Entscheidet sich der Benutzer mit «Ja», so wird der Account unwiderruflich gelöscht. Er kommt zur Startausgabe des Programmes. 
 IV.	Entscheidet sich der Benutzer mit «Nein», so kommt er wieder zur Ausgabe eines eingeloggten Benutzers. 
 
-# Pascal 	Ich als Spieler möchte ein Tutorial zur Verfügung gestellt bekommen, so dass ich den Ablauf und die Regeln lernen kann.  
+## Pascal 	Ich als Spieler möchte ein Tutorial zur Verfügung gestellt bekommen, so dass ich den Ablauf und die Regeln lernen kann.  
 I.	Das Tutorial ist beim Start des Spiels als auch während dem Spiel aufrufbar.  
 II.	Beim Start einer Gastrunde, wird der Spieler gefragt, ob er ein Tutorial absolvieren will.  
 III.	Wird das Tutorial während einem laufenden Spiel geöffnet, kommt man nach Abschluss des Tutorials wieder zum eigentlichen Spiel zurück.  
 IV.	Das Tutorial kann während der Laufzeit abgebrochen werden. 
 
-# Pascal 	Ich als eingeloggter Spieler möchte die aktuelle Runde abbrechen können, so dass die Daten nicht in meine Statistik einfliessen. 
+## Pascal 	Ich als eingeloggter Spieler möchte die aktuelle Runde abbrechen können, so dass die Daten nicht in meine Statistik einfliessen. 
 I.	Während einer aktiven Runde gibt es die Möglichkein «Runde abbrechen».  
 II.	Nach der Auswahl «Runde abbrechen» wird der Benutzer gefragt, ob er sich sicher ist.  
 III.	Bestätigt er das mit «Ja», wird die Runde abgebrochen und wird nicht gespeichert.  
 IV.	Bestätigt er das mit «Nein», wird die Runde normal weitergespielt. 
 
-# Pia 	Ich als eingeloggter Spieler möchte am Schluss einer Runde über die Speicherung entscheiden, so dass eine schlechte Runde meine Statistik nicht beeinflusst.  
+## Pia 	Ich als eingeloggter Spieler möchte am Schluss einer Runde über die Speicherung entscheiden, so dass eine schlechte Runde meine Statistik nicht beeinflusst.  
 I.	Nach dem letzten Spielzug wird das Ergebnis und die Gesamtpunktzahl angezeigt.  
 II.	Der Spieler wird gefragt, ob er das Spiel speichern möchte.  
 III.	Bestätigt er das mit «Ja», wird diese Runde in die Statistik gespeichert.  
 IV.	Bestätigt er das mit «Nein», wird nichts gespeichert. 
 
-# Anna 	Ich als Spieler möchte pro Spielzug 3x Würfeln können, so dass die originalen Spielregeln eingehalten werden.  
+## Anna 	Ich als Spieler möchte pro Spielzug 3x Würfeln können, so dass die originalen Spielregeln eingehalten werden.  
 I.	Pro Spielzug darf der Spieler maximal 3x würfeln.  
 II.	Es werden jeweils 5 Würfel mit dem Wert zwischen 1 – 6 angezeigt.  
 III.	Der Spieler entscheidet, welche Würfel nochmals gewürfelt werden.  
 IV.	Nach dem 3ten Wurf wird automatisch die momentane Kombinationsstatistik angezeigt. 
 
-# Pia 	Ich als Spieler möchte nach den ersten beiden Würfen entscheiden welche Würfel nicht neu gewürfelt werden, so dass die originalen Spielregeln eingehalten werden.  
+## Pia 	Ich als Spieler möchte nach den ersten beiden Würfen entscheiden welche Würfel nicht neu gewürfelt werden, so dass die originalen Spielregeln eingehalten werden.  
 I.	Der Spieler entscheidet, welche Würfel nochmals gewürfelt werden.  
 II.	Nach dem 3. Wurf wird automatisch die momentane Kombinationsstatistik angezeigt.  
 
-# Dilara 	Ich als Spieler möchte nach dem 1., 2. und 3. Wurf eine Übersicht der offenen und belegten Kombinationen haben, so dass ich mich für die beste Option entscheiden kann.  
+## Dilara 	Ich als Spieler möchte nach dem 1., 2. und 3. Wurf eine Übersicht der offenen und belegten Kombinationen haben, so dass ich mich für die beste Option entscheiden kann.  
 I.	Nach dem 3. Wurf wird automatisch die aktuelle Übersicht aller offenen und belegten Kombinationen angezeigt.  
 II.	Der Spieler kann sich während dem 1., 2. oder 3. Wurfvorgang für eine gewünschte Kombination entscheiden. 
 III.	Nach dem Entscheid kann der Spieler bei der aktualisierten Übersicht aller offenen und belegten Kombinationen die neue Runde starten.
 
-# Dilara 	Ich als Spieler möchte bei der Anzeige der offenen und belegten Kombinationen die Punktzahl angezeigt bekommen, so dass ich meinen aktuellen Spielstand kenne.  
+## Dilara 	Ich als Spieler möchte bei der Anzeige der offenen und belegten Kombinationen die Punktzahl angezeigt bekommen, so dass ich meinen aktuellen Spielstand kenne.  
 I.	Bei jeder belegten Kombination steht die Punktzahl.  
 II.	Die Punkte werden gemäss offiziellen Yatzy-Regeln gerechnet.  
 III.	Die Gesamtpunktzahl wird angezeigt.  
