@@ -1,33 +1,5 @@
-DICE = {1: ("┌─────────┐", 
-                 "│         │", 
-                 "│    ●    │", 
-                 "│         │", 
-                 "└─────────┘"), 
-             2: ("┌─────────┐", 
-                 "│  ●      │", 
-                 "│         │", 
-                 "│      ●  │", 
-                 "└─────────┘"), 
-             3: ("┌─────────┐", 
-                 "│  ●      │", 
-                 "│    ●    │", 
-                 "│      ●  │", 
-                 "└─────────┘"), 
-             4: ("┌─────────┐", 
-                 "│  ●   ●  │", 
-                 "│         │", 
-                 "│  ●   ●  │", 
-                 "└─────────┘"), 
-             5: ("┌─────────┐", 
-                 "│  ●   ●  │", 
-                 "│    ●    │", 
-                 "│  ●   ●  │", 
-                 "└─────────┘"), 
-             6: ("┌─────────┐", 
-                 "│  ●   ●  │", 
-                 "│  ●   ●  │", 
-                 "│  ●   ●  │", 
-                 "└─────────┘")}
+from data_model.dice import dice_design
+
 
 
 def continue_tutorial():
@@ -37,12 +9,13 @@ def show_dice(wuerfe):
     for row_number in range(5):
         row_parts = []
         for w in wuerfe:
-            row_parts.append(DICE[w][row_number])
+            row_parts.append(dice_design[f"dice_{w}"][row_number])
         print("  ".join(row_parts))
 
 def start_tutorial():
-    
-    print("\nWillkommen beim Tutorial!")
+
+    print("\033[H\033[2J\033[3J", end="")
+    print("Willkommen beim Tutorial!")
     
     print("\nZiel: Möglichst viele Punkte mit 5 Würfeln sammeln.")
     print("\nDas Spiel hat 15 Runden, in jeder Runde füllst du eine Kombination.")
