@@ -4,6 +4,8 @@ import user_interface.menus as menus
 import csv
 import os
 
+''' Erstellt von Pascal '''
+
 datei = "data/userdata.csv"
 
 def create_account():
