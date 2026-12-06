@@ -213,7 +213,7 @@ Diese Libraries sind Bestandteil von der Python Standard-Library. Es sind aus di
 | Name       | Beteilgung                                   |
 |------------|----------------------------------------------|
 | Pia        | Spielablauf, Würfel festhalten, Spielende mit Speicherentscheid, Rückkehr mit "X"|
-| Dilara     | Login, Punkteberechnung, Punkteübersicht, Validierung |
+| Dilara     | Login, Punkteberechnung, Punkteübersicht, Validierung, Code-Umbenennung ins Englische |
 | Pascal     | Tutorial, User Management, Erstentwurf login |
 | Anna       | Menu Funktionen, Statistik, Würfeldesign     |
 
