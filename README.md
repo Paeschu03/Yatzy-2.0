@@ -118,7 +118,7 @@ III.	Die Gesamtpunktzahl wird angezeigt.
 # Input
 Spieler können wie folgt mit dem Spiel interagieren:
 -   Tutorial spielen
--   Account erstellen und löschen
+-   Account erstellen, einloggen und löschen
 -   Login Daten bearbeiten
 -   Beliebige Würfel im Spiel auswählen
 -   Gewünschte Kombination auswählen
@@ -129,7 +129,11 @@ Spieler können wie folgt mit dem Spiel interagieren:
 # Datenvalidation
 
 In unserer Applikation gibt der Benutzer ausschliesslich Buchstaben für die Navigation des Programmes ein. Sobald der Benutzer einen Buchstaben eingibt, welcher im Menubaum nicht zur Option steht, wird der Benutzer darauf hingewiesen. Er kann anschliessend seine Eingabe nochmals tätigen oder mit 'x' die aktuelle Funktion abbrechen. 
+Zusätzlich werden folgende Eingaben und Daten geprüft:
 
+- **Login:** Benutzername und Passwort dürfen nicht leer sein. Stimmen sie nicht mit `userdata.csv` überein, erscheint eine Fehlermeldung und der Benutzer kann es erneut versuchen. Fehlt die Datei, wird der Fehler mit `try/except FileNotFoundError` abgefangen, damit das Programm nicht abstürzt.
+- **Würfel:** Bevor Punkte berechnet werden, prüft `is_valid_dice()`, ob es genau 5 Würfel mit Werten von 1 bis 6 sind. Ist das nicht der Fall, wird ein `ValueError` ausgelöst.
+- **Kombination wählen:** Eine bereits belegte Kombination kann nicht nochmals gewählt werden. Der Benutzer wird darauf hingewiesen und kann eine andere wählen.
 ---
 
 # File Processing
@@ -201,7 +205,7 @@ Diese Libraries sind Bestandteil von der Python Standard-Library. Es sind aus di
 | Name       | Beteilgung                                   |
 |------------|----------------------------------------------|
 | Pia        | ...                                          |
-| Dilara     | ...                                          |
+| Dilara     | Login, Punkteberechnung, Punkteübersicht, Validierung, Umbenennung des Codes ins Englische |
 | Pascal     | Tutorial, User Management, Erstentwurf login |
 | Anna       | Menu Funktionen, Statistik, Würfeldesign     |
 
