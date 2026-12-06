@@ -61,7 +61,7 @@ def show_scorecard(scorecard,dice=None):
             # Belegte Kombination mit Punkten
             print(letter, "-", category, "-", scorecard[category], "Punkte")
 
-        # Nach den sechsern: Zwischensumme und Bonus anzeigen
+        # Nach den Sechsern: Zwischensumme und Bonus anzeigen
         if category == SIXES:
             print(" Summe oben:", calculate_upper_sum(scorecard), "Punkte (Bonus ab 63)")
             print(" Bonus:", calculate_bonus(scorecard), "Punkte")
@@ -77,7 +77,7 @@ def record_category(scorecard, dice, choice):
         if choice == LETTERS[index]:
             category = CATEGORIES[index]
 
-            # Belegte Kombination dürfen nicht erneut gewählt werden
+            # Belegte Kombinationen dürfen nicht erneut gewählt werden
             if scorecard[category] is not None:
                 print("Diese Kombination ist bereits belegt.")
                 return False
