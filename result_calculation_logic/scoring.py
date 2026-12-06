@@ -1,11 +1,11 @@
 import result_calculation_logic.game_labels as labels
 
+#-------------------------VALIDIERUNG---------------------------------#
 def is_valid_dice(dice):
     ''' Erstellt von Dilara
-    Prüft, ob dice eine Liste mit genau 5 ganzen Zahlen von 1 bis 6 ist.
-    dice: Liste mit Würfeln, z.B. [3, 3, 3, 4, 5]
-    Gibt True zurück, wenn alles stimmt, sonst False.
-    '''
+    Prüft, ob die Würfel gültig sind (genau 5 Zahlen von 1 bis 6).
+    Gibt True oder False zurück. '''
+
     if not isinstance(dice, list) or len(dice) != 5:
         return False
     for value in dice:
@@ -13,13 +13,13 @@ def is_valid_dice(dice):
             return False
     return True
 
+#-------------------------PUNKTE BERECHNUNG---------------------------------#
 def calculate_points(category, dice):
-    ''' Erstellt von Dilara 
+    ''' Erstellt von Dilara
     Berechnet die Punkte für eine Kombination.
-    category: Name der Kombination aus game_labels (z.B. labels.ONES, labels.FULL_HOUSE)
+    category: Name der Kombination aus game_labels (z.B. labels.FULL_HOUSE)
     dice: Liste mit 5 Würfeln, z.B. [3, 3, 3, 4, 5]
-    Gibt die Punkte als Zahl zurück (0, wenn die Kombination nicht erfüllt ist).
-    '''
+    Gibt die Punkte als Zahl zurück (0, wenn die Kombination nicht passt). '''
 
     # Validierung: ungültige Würfel sollen nicht still falsche Punkte geben
     if not is_valid_dice(dice):
