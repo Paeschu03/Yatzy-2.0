@@ -8,7 +8,7 @@ from result_calculation_logic.game_labels import CATEGORIES, LETTERS, SIXES
 BONUS_LIMIT = 63
 BONUS_POINTS = 50
 
-
+#-------------------------PUNKTEBLATT ERSTELLEN---------------------------------#
 def create_scorecard():
     '''Erstellt von Dilara
     Erstellt ein leeres Punkteblatt: alle Kombinationen sind noch offen (None).'''
@@ -17,6 +17,7 @@ def create_scorecard():
         scorecard[category] = None
     return scorecard
 
+#-------------------------PUNKTE BERECHNUNG---------------------------------#
 def calculate_upper_sum(scorecard):
     ''' Erstellt von Dilara
     Zählt die Punkte von Einser bis Sechser zusammen.'''
@@ -42,6 +43,7 @@ def calculate_total(scorecard):
             total += scorecard[category]
     return total + calculate_bonus(scorecard)
 
+#-------------------------ÜBERSICHT ANZEIGEN---------------------------------#
 def show_scorecard(scorecard,dice=None):
     ''' Erstellt von Dilara
     Zeigt alle offenen und belegten Kombinationen mit Punkten und der Gesamtpunktzahl.'''
@@ -66,7 +68,7 @@ def show_scorecard(scorecard,dice=None):
 
     print("Gesamtpunktzahl:", calculate_total(scorecard), "Punkte")
 
-
+#-------------------------KOMBINATION AUSWÄHLEN UND EINTRAGEN---------------------------------#
 def record_category(scorecard, dice, choice):
     ''' Erstellt von Dilara
     Trägt die Punkte für den gewählten Buchstaben ein.
@@ -80,7 +82,7 @@ def record_category(scorecard, dice, choice):
                 print("Diese Kombination ist bereits belegt.")
                 return False
             
-            # Eine Kopie der Würfelwerte für diese Kategorie speichern.
+            # Punkte berechnen und im Punkteblatt speichern
             points = calculate_points(category, dice)
             scorecard[category] = points
             print("Du hast", category, "ausgewählt:", points, "Punkte")
