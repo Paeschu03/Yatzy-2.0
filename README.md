@@ -163,6 +163,7 @@ Die Applikation liest und schreibt Daten in Files:
 
 ---
 
+
 # Repository Struktur
 Yatzy-2.0
 ├── main.py                  # Hauptprogramm und Startpunkt
