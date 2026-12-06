@@ -88,6 +88,14 @@ III.	Die Gesamtpunktzahl wird angezeigt.
 
 ---
 
+# Organisation
+Wir haben uns persönlich, schriftlich und via Videokonferenzen ausgetauscht. Persönlich vor allem in der FHNW Olten, schriftlich via Whatsapp und Microsoft Teams hier auch die Videokonferenzen abgehalten. Im Schnitt alle 2 Wochen, teilweise häufiger. Manchmal nicht alle 4 Gruppenmitglieder zusammen. 
+
+Prinzipiell wären das Verteilen und Übernehmen der Userstorys ein sehr hilfreicher Vorgang für ein solches Projekt gewesen. Leider mussten wir nach dem Erstellen und Abgeben der Userstorys feststellen, dass wir diese eher schlecht verteilt haben. Anstatt das jede/jeder eines der grösseren Themen wie das komplette Spiel, den Login Bereich, die Startausgabe etc. erarbeitet hätte, haben wir einzelne Tasks zugewiesen. Dies hat dazu geführt, dass wir vom Code der anderen extrem abhängig waren. Das Zusammenführen einzelner Teile und Funktionen war entsprechend aufwändig, unübersichtlich und nicht einheitlich. So entstanden Unterschiede bezüglich Zeit und Beitragsleistungen der einzelnen Teammitgliedern und einzelne Aufgaben mussten neu verteilt werden. Ein wirklich guter Lerneffekt konnten wir hieraus ziehen das eine gute Vorbereitung das A und O ist. 
+Geholfen haben uns bei diesen Problemen auch die Projektbesprechungen mit Felix. Er konnte und wertvolle Tipps mitgeben wie z.B. das Erstellen von Ordnern, um Übersicht zu schaffen.
+
+---
+
 # Vorgehen:
 -	Startausgabe mit vier Verschiedenen Möglichkeiten
     A.	Als Gast spielen 
@@ -204,8 +212,8 @@ Diese Libraries sind Bestandteil von der Python Standard-Library. Es sind aus di
 # Team und Beteiligung
 | Name       | Beteilgung                                   |
 |------------|----------------------------------------------|
-| Pia        | ...                                          |
-| Dilara     | Login, Punkteberechnung, Punkteübersicht, Validierung, Umbenennung des Codes ins Englische |
+| Pia        | Spielablauf, Würfel festhalten, Spielende mit Speicherentscheid, Rückkehr mit "X"|
+| Dilara     | Login, Punkteberechnung, Punkteübersicht, Validierung |
 | Pascal     | Tutorial, User Management, Erstentwurf login |
 | Anna       | Menu Funktionen, Statistik, Würfeldesign     |
 
