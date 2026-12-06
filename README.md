@@ -94,7 +94,7 @@ III.	Die Gesamtpunktzahl wird angezeigt.
     B.	Account erstellen
     C.	Einloggen
     D.	Spiel schliessen
--	Als Gast spiele -> Frage ob Tutorial ja/nein
+-	Als Gast spielen -> Frage ob Tutorial ja/nein
 -	Tutorial ja -> Tutorial wird durchgespielt und Rückkehr zur Startausgabe
 -	Tutorial nein -> Spiel startet
 -	Account erstellen -> Benutzername und Passwort eingeben (Speicherung in userdata.csv) und Rückkehr zur Startausgabe
@@ -128,66 +128,32 @@ Spieler können wie folgt mit dem Spiel interagieren:
 
 # Datenvalidation
 
-The application validates all user input to ensure data integrity and a smooth user experience. This is implemented in `main-invoice.py` as follows:
-
-- **Menu selection:** When the user enters a pizza number, the program checks if the input is a digit and within the valid menu range:
-	```python
-	if not choice.isdigit() or not (1 <= int(choice) <= len(menu)):
-			print("⚠️ Invalid choice.")
-			continue
-	```
-	This ensures only valid menu items can be ordered.
-
-- **Quantity input:** After a pizza is selected, the program asks for the quantity until a whole number of at least 1 is entered:
-	```python
-	if not quantity.isdigit() or int(quantity) < 1:
-			print("⚠️ Invalid quantity.")
-			continue
-	```
-	This rejects `0`, negative numbers, decimal numbers, and text.
-
-- **Menu file validation:** When reading the menu file, the program checks for valid price values and skips invalid lines:
-	```python
-	try:
-			menu.append({"name": name, "size": size, "price": float(price)})
-	except ValueError:
-			print(f"⚠️ Skipping invalid line: {line.strip()}")
-	```
-
-- **Main menu options:** The main menu checks for valid options and handles invalid choices gracefully:
-	```python
-	else:
-			print("⚠️ Invalid choice.")
-	```
-
-These checks prevent crashes and guide the user to provide correct input, matching the validation requirements described in the project guidelines.
+In unserer Applikation gibt der Benutzer ausschliesslich Buchstaben für die Navigation des Programmes ein. Sobald der Benutzer einen Buchstaben eingibt, welcher im Menubaum nicht zur Option steht, wird der Benutzer darauf hingewiesen. Er kann anschliessend seine Eingabe nochmals tätigen oder mit 'x' die aktuelle Funktion abbrechen. 
 
 ---
 
-### 3. File Processing
+# File Processing
 
-The application reads and writes data using files:
+Die Applikation liest und schreibt Daten in Files:
 
-- **Input file:** `menu.txt` — Contains the pizza menu, one item per line in the format `PizzaName;Size;Price`.
-	- Example:
+- **Input file:** `userdata.csv` — Enthält die Benutzernamen und die Passwörter der Accounts.
+	- Beispiel:
 		```
-		Margherita;Medium;12.50
-		Salami;Large;15.00
-		Funghi;Small;9.00
+		Anna,1234
+		Pia,Darmstadt77
 		```
-	- The application reads this file at startup to display available pizzas.
+	- Die Applikation liest dieses File, sobald der Benutzer sich in seinen Account einloggen möchte.
 
-- **Output file:** `invoice_001.txt` (and similar) — Generated when an order is completed. Contains a summary of the order, including items, quantities, prices, discounts, and totals.
-	- Example:
+- **Output file:** `player_stats.csv` — Ist die Speicherquelle für alle gespeicherten Spielrunden. Einen Account generiert mit einem abgeschlossenen Spiel ein weiteren Eintrag, mit gleichen Namen. Im Menubaum hat der Spieler die Option seine Statistik anzuzeigen. Dann werden seine Daten aus diesem File exportiert und im Terminal ausgegegeben.
+	- Beispiel:
 		```
-		🍕 PIZZA RP INVOICE
-		---------------------
-		3x Diavola (Large) - CHF 52.50
-		---------------------
-		Discount: 10% discount (-CHF 5.25)
-		TOTAL: CHF 47.25
+		Statistik für anna:
+		-Anzahl Spiele: 6
+  		-Gesamtpunktzahl: 628
+  		-Höchste Punktzahl: 191
+  		-Niedrigste Punktzahl: 45
+  		-Durchschnitt: 105
 		```
-		- The output file serves as a record for both the user and the pizzeria, ensuring accuracy and transparency.
 
 ---
 
@@ -225,7 +191,7 @@ Yatzy-2.0
 - `statistics`: Verwendung für den Durchschnitt der player_stats.csv
 - `random`: Für die zufälligen Würfel im Spiel
 
-These libraries are part of the Python standard library, so no external installation is required. They were chosen for their simplicity and effectiveness in handling file management tasks in a console application.
+Diese Libraries sind Bestandteil von der Python Standard-Library. Es sind aus diesem Grund keine externe Installationen nötig. 
 
 ---
 
@@ -234,7 +200,7 @@ These libraries are part of the Python standard library, so no external installa
 |------------|----------------------------------------------|
 | Pia        | ...                                          |
 | Dilara     | ...                                          |
-| Pascal     | ...                                          |
+| Pascal     | Tutorial, User Management, Erstentwurf login |
 | Anna       | Menu Funktionen, Statistik, Würfeldesign     |
 
 
