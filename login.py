@@ -1,14 +1,12 @@
-import pickle 
 import user_interface.menus as menus
 import csv
-import os
 from user_interface.input_handling import get_input
 
-''' Erste Version Pascal - gelöscht und neu eingefügt Dilara '''
 
 USER_FILE = "data/userdata.csv" # Dateiname nur an einer Stelle, falls er sich verändert, muss man nur hier anpassen
 
 def check_login(username, password):
+    ''' Erstellt von Dilara '''
     try:
         # utf-8, damit Namen mit ä, ö, ü gefunden werden
         with open(USER_FILE, "r", newline="", encoding="utf-8") as file:
@@ -22,6 +20,7 @@ def check_login(username, password):
 
 
 def ask_not_empty(text):
+    ''' Erstellt von Dilara '''
     while True:
         answer = get_input(text)
         if answer is None:
@@ -33,15 +32,14 @@ def ask_not_empty(text):
 
 
 def login():
-    
-    while True: #Schleife, damit man bei falschen Daten erneut eingeben kann
+    ''' Erstellt von Dilara, Anpassungen Pascal '''
+    while True: # Schleife, damit man bei falschen Daten erneut eingeben kann
         username = ask_not_empty("Dein Benutzername: ")
         password = ask_not_empty("Dein Passwort: ")
-
         if check_login(username, password):
             print("Willkommen:", username)
             menus.show_account_menu(username)
-            return #Damit die Funktion beendet wird, sonst würde sie erneut nach Benutzername und Passwort fragen
+            return # Damit die Funktion beendet wird, sonst würde sie erneut nach Benutzername und Passwort fragen
         else:
             print("⚠️ Benutzername oder Passwort ist falsch. Bitte erneut versuchen.")
  
