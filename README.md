@@ -165,6 +165,7 @@ Die Applikation liest und schreibt Daten in Files:
 
 
 # Repository Struktur
+```
 Yatzy-2.0
 ├── main.py                  # Hauptprogramm und Startpunkt
 ├── data                     # Ordner mit den csv Dateien
@@ -175,7 +176,7 @@ Yatzy-2.0
 ├── login.py                 # Die Login Funktion
 ├── user_management.py       # Login Daten werden erfasst und verwaltet      
 └── README.md                # Projektbeschrieb
-
+```
 ---
 
 # Programm starten
