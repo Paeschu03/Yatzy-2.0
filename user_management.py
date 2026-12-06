@@ -18,18 +18,24 @@ def create_account():
     username = get_input("Bitte gebe einen Benutzernamen ein: ")
     password = get_input("Bitte gebe ein Passwort ein: ")
 
+    if username.strip() == "" or password.strip() == "":
+        print("Benutzername und Passwort dürfen nicht leer sein.")
+        input("\n[Enter drücken, um zur Startausgabe zu gelangen]")
+        return
+
     with open(USER_FILE, "r", newline="", encoding='utf-8') as login_data:
         reader = csv.reader(login_data)
         for row in reader: 
             if row and row[0] == username:
                 print("Diesen Benutzernamen gibt es schon")
-                create_account()
+                input("\n[Enter drücken, um zur Startausgabe zu gelangen]")
+                return
             
-        with open(USER_FILE, "a", newline="", encoding='utf-8') as login_data:
-            writer = csv.writer(login_data)
-            writer.writerow([username, password])
-            print("Der Benutzer wurde erfolgreich angelegt")    
-        
+    with open(USER_FILE, "a", newline="", encoding='utf-8') as login_data:
+        writer = csv.writer(login_data)
+        writer.writerow([username, password])
+        print("Der Benutzer wurde erfolgreich angelegt")    
+        input("\n[Enter drücken, um weiterzufahren]")
     menus.show_account_menu(username) 
 
 
@@ -39,8 +45,8 @@ def change_username_and_password():
             writer = csv.writer(login_data)
             writer.writerow(["username", "password"])
 
-    username = input("Benutzername: ")
-    password = input("Passwort: ")
+    username = get_input("Benutzername: ")
+    password = get_input("Passwort: ")
 
     with open(USER_FILE, "r", newline="", encoding='utf-8') as loaded_data:
         reader = csv.reader(loaded_data)
@@ -55,17 +61,19 @@ def change_username_and_password():
     # 2. Erst nach der Schleife entscheiden
     if user_row is None:
         print("Benutzername oder Passwort falsch!")
-        change_username_and_password()
+        input("\n[Enter drücken, um zur Startausgabe zu gelangen]")
+        return
         
 
-    anwser = input("Wollen Sie (A) Benutzernamen oder (B) Passwort ändern? ")
+    anwser = get_input("Wollen Sie (A) Benutzernamen oder (B) Passwort ändern? ")
 
     if anwser == "A" or anwser == "a":
-        new_unsername = input("Neuer Benutzername: ")
+        new_unsername = get_input("Neuer Benutzername: ")
         for other_row in all_data:
             if other_row and other_row[0] == new_unsername:
                 print("Benutzernamen schon vergeben")
-                change_username_and_password()
+                input("\n[Enter drücken, um zur Startausgabe zu gelangen]")
+                return
                 
         user_row[0] = new_unsername
         print("Benutzername wurde geändert.")
@@ -75,7 +83,7 @@ def change_username_and_password():
         menus.show_account_menu(new_unsername)
 
     elif anwser == "B" or anwser == "b":
-        new_password = input("Neues Passwort: ")
+        new_password = get_input("Neues Passwort: ")
         user_row[1] = new_password
         print("Passwort wurde geändert.")
         with open(USER_FILE, "w", newline="", encoding='utf-8') as login_data:
@@ -85,7 +93,8 @@ def change_username_and_password():
 
     else:
         print("Ungültige Auswahl.")
-        #weiterleitung noch reinnehmen
+        input("\n[Enter drücken, um zur Startausgabe zu gelangen]")
+        return
 
 
 def delete_user():
